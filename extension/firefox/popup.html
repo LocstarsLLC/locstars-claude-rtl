@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+    width: 290px; margin: 0; padding: 16px;
+    background: light-dark(#faf9f5, #262624);
+    color: light-dark(#1a1a18, #eeece2);
+  }
+  h1 { font-size: 15px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  h1 img { width: 20px; height: 20px; }
+  .sub { font-size: 11px; opacity: .65; margin: 0 0 14px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+    border: 1px solid light-dark(#e0ddd2, #3f3e3a); border-radius: 10px;
+    transition: border-color .15s, background .15s;
+  }
+  .opt:hover { background: light-dark(#f0eee6, #30302e); }
+  .opt.sel { border-color: #c96442; background: light-dark(#faf0eb, #362e2a); }
+  .opt input { margin-top: 3px; accent-color: #c96442; }
+  .opt b { font-size: 13px; display: block; }
+  .opt span { font-size: 11px; opacity: .7; }
+  footer { font-size: 10px; opacity: .55; margin-top: 10px; text-align: center; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/icon48.png" alt="">Locstars-Claude-RTL</h1>
+  <p class="sub">RTL text direction for claude.ai — Arabic, Hebrew, Urdu &amp; Persian</p>
+
+  <label class="opt" id="opt-auto">
+    <input type="radio" name="mode" value="auto">
+    <div><b>Auto (recommended)</b><span>Detects each paragraph's direction from its first strong character — Arabic flows right, English flows left, code always stays LTR.</span></div>
+  </label>
+
+  <label class="opt" id="opt-force">
+    <input type="radio" name="mode" value="force">
+    <div><b>Force RTL</b><span>All prose flows right-to-left regardless of language (code blocks excluded).</span></div>
+  </label>
+
+  <label class="opt" id="opt-off">
+    <input type="radio" name="mode" value="off">
+    <div><b>Off</b><span>Disable the extension and restore the original rendering.</span></div>
+  </label>
+
+  <footer>v1.0.0 · by <b>Locstars</b> · <a href="https://github.com/anthropics/claude-code/issues/38005" target="_blank">why this exists</a></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Claude RTL — Test Harness</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #262624; color: #eeece2; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+  .msg { background: #30302e; border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+  pre { background: #1e1e1c; padding: 10px; border-radius: 8px; overflow-x: auto; }
+  code { background: #1e1e1c; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #555; padding: 4px 10px; }
+  .ProseMirror { border: 1px solid #555; border-radius: 8px; padding: 10px; min-height: 40px; }
+</style>
+</head>
+<body>
+  <h2>Claude RTL test harness</h2>
+
+  <div class="msg" data-case="arabic-paragraph">
+    <p>ازيك يا صاحبي، النهارده هنتكلم عن مشكلة الـ RTL في تطبيق Claude وازاي نحلها باستخدام CSS بسيط.</p>
+  </div>
+
+  <div class="msg" data-case="arabic-list">
+    <ul>
+      <li>الخطوة الأولى: افتح صفحة chrome://extensions في المتصفح</li>
+      <li>الخطوة التانية: فعّل وضع المطور Developer Mode</li>
+      <li>الخطوة التالتة: اضغط Load unpacked واختار الفولدر</li>
+    </ul>
+  </div>
+
+  <div class="msg" data-case="mixed-code">
+    <p>عشان تثبت الحزمة اكتب <code>npm install rtl-fix</code> في التيرمينال وبعدين شغّل السيرفر.</p>
+    <pre><code>const dir = detectDir(text);
+console.log("اتجاه النص:", dir);</code></pre>
+  </div>
+
+  <div class="msg" data-case="arithmetic">
+    <p>لو حسبنا المجموع هنلاقي إن 2 + 3 = 5 وده معناه إن النتيجة صحيحة.</p>
+  </div>
+
+  <div class="msg" data-case="arabic-table">
+    <table>
+      <thead><tr><th>الاسم</th><th>القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>العرض</td><td>120</td></tr>
+        <tr><td>الارتفاع</td><td>80</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="msg" data-case="english">
+    <p>This is a plain English paragraph that must stay left-to-right and untouched.</p>
+  </div>
+
+  <div class="msg" data-case="hebrew">
+    <p>אני בונה פרויקט חדש עם Next.js ו-TypeScript ורוצה שהטקסט יוצג נכון.</p>
+  </div>
+
+  <div class="msg" data-case="urdu">
+    <p>یہ اردو زبان میں لکھا گیا ایک جملہ ہے جس میں Chrome extension کا ذکر ہے۔</p>
+  </div>
+
+  <div contenteditable="true" class="ProseMirror" data-testid="chat-input"><p>اكتب رسالتك هنا مع كلمة English في النص</p></div>
+</body>
+</html>
